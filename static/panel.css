@@ -1,20 +1,69 @@
-:root { --ink:#4A3B47; --mute:#7D7079; --line:#ECE6F2; --down:#2FA886; --up:#7E66DC; --peach:#FFC9A8; --peach-ink:#4A3B47; --card:#fff; --soft:#FFF3EA; --focus:#7E66DC; }
-  @media (prefers-color-scheme: dark) { :root { --ink:#ECE6F2; --mute:#A79CB0; --line:#353042; --down:#4FD3AE; --up:#A792FF; --peach:#E9A27C; --peach-ink:#1D1A22; --card:#221F29; --soft:#2E2733; --focus:#A792FF; } }
-  * { box-sizing:border-box; margin:0; padding:0; user-select:none; }
-  html, body { background:transparent; overflow:hidden; }
-  body { font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif; color:var(--ink); font-size:13px; padding:4px; }
-  .card { background:var(--card); border-radius:18px; padding:12px 14px; box-shadow:0 4px 18px rgba(74,59,71,.22); }
-  .row { display:flex; justify-content:space-between; align-items:baseline; }
-  .big { font-size:19px; font-weight:800; } .d { color:var(--down); } .u { color:var(--up); } .mute { color:var(--mute); font-size:11px; }
-  canvas { width:100%; height:56px; display:block; margin:6px 0; }
-  .bar { height:7px; background:var(--line); border-radius:99px; overflow:hidden; margin:3px 0 7px; } .bar i { display:block; height:100%; background:var(--up); }
-  .st { display:inline-block; background:var(--soft); border-radius:99px; padding:2px 9px; font-size:11px; }
-  button { margin-top:8px; width:100%; border:0; background:var(--peach); color:var(--peach-ink); border-radius:12px; padding:7px; font:inherit; font-weight:700; cursor:pointer; }
-  button + button { margin-left:6px; }
-  button:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
-  /* 1.5.0：番茄钟一行 */
-  .row.focus { align-items:center; margin-top:6px; padding-top:6px; border-top:1px dashed var(--line); }
-  .fbtn { display:flex; gap:4px; }
-  button.sm { width:auto; margin:0; padding:3px 9px; font-size:11px; border-radius:9px; }
-  button.sm + button.sm { margin-left:0; }
-  button.sm:disabled { opacity:.5; cursor:default; }
+:root {
+  color-scheme: light dark;
+  --card: rgba(255, 255, 255, 0.96);
+  --ink: #111827;
+  --mute: #6b7280;
+  --line: #e5e7eb;
+  --down: #0d9488;
+  --up: #6366f1;
+  --accent: #4f46e5;
+  --soft: #eef2ff;
+  --soft-ink: #3730a3;
+  --btn: #f8fafc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card: rgba(24, 28, 39, 0.96);
+    --ink: #f1f5f9;
+    --mute: #94a3b8;
+    --line: #262c3d;
+    --down: #2dd4bf;
+    --up: #818cf8;
+    --accent: #6366f1;
+    --soft: rgba(99, 102, 241, 0.16);
+    --soft-ink: #c7d2fe;
+    --btn: #1f2536;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 14px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+  margin: 6px;
+}
+.row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.st {
+  background: var(--soft); color: var(--soft-ink);
+  padding: 2px 9px; border-radius: 99px; font-weight: 600; font-size: 11.5px;
+}
+.big { font-size: 15.5px; font-weight: 800; }
+.d { color: var(--down); }
+.u { color: var(--up); }
+.mute { color: var(--mute); font-size: 11.5px; line-height: 1.5; }
+canvas { width: 100%; height: 54px; display: block; margin: 8px 0; }
+.bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 3px 0 8px; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--down)); border-radius: 99px; }
+.focus {
+  margin: 8px 0 10px; padding: 7px 9px;
+  border-radius: 9px; background: var(--btn); border: 1px solid var(--line);
+}
+.fbtn { display: flex; gap: 4px; }
+button {
+  flex: 1; padding: 6px 8px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--btn);
+  color: var(--ink); font: inherit; font-weight: 500; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+button.sm { flex: none; padding: 3px 8px; font-size: 11.5px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
