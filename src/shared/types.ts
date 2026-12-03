@@ -8,7 +8,7 @@ export interface SettingsEvent { pet?: string; compact?: boolean; lang?: 'zh' | 
 export interface FocusState { phase: 'idle' | 'focus' | 'break'; running: boolean; remainMs: number; endsAt: number | null; totalMs: number; cfg: { focusMin: number; breakMin: number }; today: { n: number; min: number } }
 export interface SettingsView {
   privacy: Record<string, boolean>; memTrim?: { auto: boolean; threshold: number; skipFg: boolean; sched?: number; exclude?: string[] }; quota?: { gb: number; notified: number; month: string }; remind?: { sit: number; water: number }; newProc?: { on: boolean; learnUntil: number; count: number }; anim: Record<string, boolean>; alwaysOnTop: boolean; retentionDays: number; memAlert: number;
-  pet: string; compact: boolean; safe: boolean; autostart: boolean; hasLock: boolean; packaged: boolean; onboarded: boolean; version: string; dataDir: string;
+  pet: string; compact: boolean; safe: boolean; autostart: boolean; hasLock: boolean; packaged: boolean; onboarded: boolean; welcomed?: boolean; version: string; dataDir: string;
   hotkey?: string; hotkeyOk?: boolean;
   // 1.5.0
   language?: 'auto' | 'zh' | 'en'; lang?: 'zh' | 'en';
