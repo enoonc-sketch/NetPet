@@ -367,11 +367,12 @@ const MODE = () => ({ manual: t('mem.m.manual'), threshold: t('mem.m.th'), sched
 export function MemPage({ cfg, reload, go }: CfgProps & { go: Go }) {
   const [st, reloadSt] = useLoad<any>(() => inv('mem-status'), [], 15000);
   const [runs, reloadRuns] = useLoad<any>(() => inv('mem-runs'), []);
+  const [last, reloadLast] = useLoad<any>(() => inv('last-trim'), []);
   const [ex, setEx] = useState<string>(''); const [busy, setBusy] = useState(false); const [res, setRes] = useState('');
   useEffect(() => { if (cfg?.memTrim) setEx((cfg.memTrim.exclude || []).join('\n')); }, [cfg?.memTrim?.exclude?.join('|')]);
   const trimNow = async () => {
     setBusy(true); setRes('');
-    try { const r = await inv<any>('trim-mem'); setRes(r.ok ? '✓ ' + t('mem.res', { n: r.trimmed, v: (r.freed >= 0 ? '+' : '−') + sz(Math.abs(r.freed || 0)), s: ((r.ms || 0) / 1000).toFixed(1) }) : '✗ ' + (r.error || '?')); reloadRuns(); reloadSt(); }
+    try { const r = await inv<any>('trim-mem'); setRes(r.ok ? '✓ ' + t('mem.res', { n: r.trimmed, v: (r.freed >= 0 ? '+' : '−') + sz(Math.abs(r.freed || 0)), s: ((r.ms || 0) / 1000).toFixed(1) }) : '✗ ' + (r.error || '?')); reloadRuns(); reloadSt(); reloadLast(); }
     catch (e) { setRes('✗ ' + errMsg(e)); }
     setBusy(false);
   };
@@ -398,6 +399,7 @@ export function MemPage({ cfg, reload, go }: CfgProps & { go: Go }) {
         <div className="set" style={{ alignItems: 'flex-start' }}><label htmlFor="mem-ex">{t('mem.ex')}<br /><span className="mute">{t('mem.exD')}</span></label>
           <span><textarea id="mem-ex" rows={4} style={{ width: 220 }} value={ex} onChange={(e) => setEx(e.target.value)} /><br /><button className="act" onClick={saveEx}>{t('mem.exSave')}</button></span></div></div>
       <div className="card"><h2>{t('mem.hist')}</h2>
+        {last ? <p className="mute">{t('mem.last', { t: dt(last.at), n: last.trimmed, v: (last.freed >= 0 ? '+' : '−') + sz(Math.abs(last.freed || 0)) })}</p> : null}
         {!runs ? <Loading /> : !runs.runs.length ? <p className="mute">{t('ui.empty')}</p> : <table><thead><tr><th>{t('ui.time')}</th><th>{t('mem.mode')}</th><th>{t('mem.procs')}</th><th>{t('mem.freed')}</th><th>{t('mem.dur')}</th></tr></thead>
           <tbody>{runs.runs.map((r: any, i: number) => <tr key={i}><td>{dt(r.at)}</td><td>{MODE()[r.mode] || r.mode}</td><td>{r.trimmed}{r.failed ? <span className="mute"> / ✗{r.failed}</span> : null}</td><td className={r.freed < 100 * 1048576 ? 'mute' : ''}>{(r.freed >= 0 ? '+' : '−') + sz(Math.abs(r.freed || 0))}</td><td>{((r.ms || 0) / 1000).toFixed(1)} s{r.error ? <div className="tag">{r.error}</div> : null}</td></tr>)}</tbody></table>}
         <p className="mute" style={{ marginTop: 6 }}>{t('mem.honest')}</p></div>
