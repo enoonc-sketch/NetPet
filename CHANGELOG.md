@@ -1,3 +1,36 @@
+# Changelog
+
+## v1.6.0 (Professional Edition)
+
+### 核查修复（2026-12-03，Edison）
+- `npm run check` 通过：类型检查 37 个错全部清零（scheduler.ts 32、ipc.ts 3、App.tsx 2），单元测试 16 组全过，打包无警告。
+- 修复 Windows 启动崩溃：`netmon.start()` 并不存在，改为 `netmon.ensure()`。
+- 修复每周小结：按 `buildSummary` 要求的 `{range, days, health, counters, cpuPeak}` 传参，番茄钟计数键 `focus_n`/`focus_min` 映射为 `focus`/`focusMin`（之前小结里番茄钟永远是 0、流量按错范围算）；实测验证：流量 4500、番茄钟 6 次/150 分钟、提醒 3 次均正确。
+- 修复温度/省电自动保护：`ThermalGuard`/`BatterySaverGuard.update` 补第 4 个参数、`'cool'`/`'saver'` 改为 `'apply'`（之前自动降温和低电量切节能永远不触发）。
+- 修复硬件历史曲线：`rangeSpec` 返回的是 `ms`/`bucket`，之前取 `spanMs`/`bucketMs` 得到 undefined。
+- 修复番茄钟完成统计：`tick()` 返回的是 `type: 'focusDone' | 'breakDone'`，之前按 `done` 判断永远进不去，完成次数不累计。
+- 修复网速异常提醒：`SpeedAlert.update()` 返回事件数组 `['low' | 'high']`，之前按单个对象读 `.kind`/`.avg`，提醒永远不弹；实测验证：持续高速报 `high`、随后掉速报 `low`。
+- 修复 Defender 每周扫描判断：`thirdPartyAv` 改为 `thirdActive`。
+- 接通两个闲置通道：健康页加“用 Windows Defender 快速扫描”按钮（`quick-scan`）；内存页显示上次整理（`last-trim`，新增 `mem.last` 双语词条，中英文现为 1082 条对称）。
+- 补 `SettingsView.welcomed` 类型；`FocusMini` 去掉不存在的 `go` 属性。
+
+### 架构修复与全功能贯通
+- **补齐全部 43 个缺失 IPC 通道**：`src/main/ipc.ts` 与 `src/preload/preload.ts` 实现 92/92 一一对齐，彻底修复 v1.5.0 源码包中后端模块与前端页面脱节的问题。
+- **接入全部 10 个独立后端模块**：完整串联任务管理器 (`procmgr`)、运行内存管理 (`memtrim`)、驱动更新 (`drivers`)、磁盘优化 (`diskopt`)、温度与节能 (`power`)、病毒查杀 (`defender`)、番茄钟 (`focus`)、网速异常提醒 (`speedalert`)、每周小结 (`weekly`) 与设置导入导出 (`settingsio`)。
+- **全局快捷键与安全加固**：主进程注册全局宠物显隐快捷键 (`Ctrl+Alt+P`) 与任务管理器快捷键；禁止 `<webview>` 挂载与同步权限查询；面板解锁加入暴力尝试限流（连续输错 5 次锁定 60 秒）；退出时统一回收所有后台子进程。
+- **统计口径修复**：流量采样写入真实速率避免峰值放大；流量额度按本地月份而非 UTC 切分。
+
+### 专业级界面与交互体验升级
+- **桌面工具工作台布局**：将拥挤的顶部 18 标签栏升级为 **4 大分组侧边栏导航**（监控中心 / 系统维护 / 效率与网络 / 个性与安全）+ **毛玻璃实时遥测顶栏**（下载/上传/CPU/内存等宽数字实时显示）。
+- **Ctrl+K 全局命令面板**：支持键盘快速检索并跳转到全部 18 个功能页面，或一键触发整理内存、健康检查、复位宠物、暂停监控、切换勿扰与中英文切换。
+- **非阻塞 Toast 通知**：以右下角轻量 Toast 替代破坏体验的原生 `alert()` 弹窗。
+- **全链路中英文 i18n**：主面板、悬浮小面板、托盘菜单、系统通知与对话框全部接入 `i18n.ts`（1081 条双语词条 100% 对称、零缺失）。
+
+### 工程与发布流水线
+- 升级 `.github/workflows/build-release.yml`：发布前自动校验 Git Tag 与 `package.json` 版本一致性，强制运行 `npm run check`（类型检查 + 单元测试），同时构建 NSIS 安装版与便携版并生成 `SHA256SUMS.txt` 与草稿 Release。
+
+---
+
 # 更新日志
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
