@@ -27,7 +27,7 @@ Free Windows builds (installer + portable) are published on the [Releases page](
 
 MIT — see [LICENSE](LICENSE).
 
-*Built with [Muse](https://muse.ai) by JEE LOOUD.*
+*Built with [Muse](https://muse.ai).*
 
 ---
 
