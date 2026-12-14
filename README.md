@@ -1,3 +1,38 @@
+# NetPet — a 3D desktop pet that monitors your Windows PC
+
+A 3D desktop pet that shows network speed and PC status — **no server, no data collection, fully offline by default.** Free and open source (MIT).
+
+## Features
+
+- Network stats with data-cap and new-program alerts
+- System health check including SMART and battery, temperature, disk optimize (HDD defrag / SSD TRIM)
+- Task manager, Defender scan control, read-only driver update check
+- Memory trim that never kills apps, Pomodoro timer
+- 24h/7d hardware history charts and a weekly local summary
+- Pet outfits unlocked by level, Chinese/English UI, Ctrl+K command palette
+- Startup manager, settings export/import
+
+## Download
+
+Free Windows builds (installer + portable) are published on the [Releases page](https://github.com/enoonc-sketch/NetPet/releases) — v1.6.0 is the current version.
+
+> ⚠️ The installer is **not code-signed yet**, so Windows SmartScreen may warn on first run ("Windows protected your PC" → *More info* → *Run anyway*). Verify your download against the published SHA-256:
+>
+> - `NetPet-Setup-1.6.0.exe` — `c6ac50d1ae28ef64faaea616d909ad9244dafb874efed56c1e5d0cc0d33a98eb`
+> - `NetPet-1.6.0-portable.exe` — `1fd049d506a067a2491fdb3e1de4cca62d37484e7df8fcf956de48bdc08fd06b`
+
+**Requirements:** Windows 10/11 (64-bit). Built with Electron + TypeScript.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+*Built with [Muse](https://muse.ai) by JEE LOOUD.*
+
+---
+
+<!-- Original Chinese documentation below / 以下为原中文说明 -->
+
 # NetPet 1.5.0
 
 Windows 桌面智能宠物：用 3D 小宠物显示网速和电脑状态。**没有服务器，不收集、不上传你的任何数据；默认设置下完全不联网。**
